@@ -370,14 +370,286 @@ function initSearch() {
     });
 }
 
+// 创意排版展示功能
+function initCreativeTypography() {
+    // 标题控制
+    const headingColor = document.getElementById('heading-color');
+    const headingAlign = document.getElementById('heading-align');
+    const headingItems = document.querySelectorAll('.heading-item');
+    
+    if (headingColor && headingAlign) {
+        headingColor.addEventListener('input', () => {
+            const color = headingColor.value;
+            headingItems.forEach(item => {
+                const heading = item.querySelector('h1, h2, h3, h4, h5, h6');
+                if (heading) {
+                    heading.style.color = color;
+                }
+            });
+        });
+        
+        headingAlign.addEventListener('change', () => {
+            const align = headingAlign.value;
+            headingItems.forEach(item => {
+                item.style.textAlign = align;
+            });
+        });
+    }
+    
+    // 文本控制
+    const textSize = document.getElementById('text-size');
+    const textSizeValue = document.getElementById('text-size-value');
+    const textLineHeight = document.getElementById('text-line-height');
+    const textLineHeightValue = document.getElementById('text-line-height-value');
+    const textExamples = document.querySelectorAll('.text-example');
+    
+    if (textSize && textSizeValue) {
+        textSize.addEventListener('input', () => {
+            const size = textSize.value;
+            textSizeValue.textContent = `${size}px`;
+            textExamples.forEach(example => {
+                example.style.fontSize = `${size}px`;
+            });
+        });
+    }
+    
+    if (textLineHeight && textLineHeightValue) {
+        textLineHeight.addEventListener('input', () => {
+            const lineHeight = textLineHeight.value;
+            textLineHeightValue.textContent = lineHeight;
+            textExamples.forEach(example => {
+                example.style.lineHeight = lineHeight;
+            });
+        });
+    }
+    
+    // 列表控制
+    const listStyle = document.getElementById('list-style');
+    const listPadding = document.getElementById('list-padding');
+    const listPaddingValue = document.getElementById('list-padding-value');
+    const customLists = document.querySelectorAll('.custom-list[data-type="disc"]');
+    
+    if (listStyle) {
+        listStyle.addEventListener('change', () => {
+            const style = listStyle.value;
+            customLists.forEach(list => {
+                list.style.listStyleType = style;
+            });
+        });
+    }
+    
+    if (listPadding && listPaddingValue) {
+        listPadding.addEventListener('input', () => {
+            const padding = listPadding.value;
+            listPaddingValue.textContent = `${padding}px`;
+            customLists.forEach(list => {
+                list.style.paddingLeft = `${padding}px`;
+            });
+        });
+    }
+    
+    // 引用控制
+    const quoteStyle = document.getElementById('quote-style');
+    const customQuotes = document.querySelectorAll('.custom-quote');
+    
+    if (quoteStyle) {
+        quoteStyle.addEventListener('change', () => {
+            const style = quoteStyle.value;
+            customQuotes.forEach(quote => {
+                quote.className = 'custom-quote';
+                if (style !== 'default') {
+                    quote.classList.add(`quote-${style}`);
+                }
+                
+                // 应用不同样式
+                switch (style) {
+                    case 'modern':
+                        quote.style.borderLeftColor = '#007bff';
+                        quote.style.backgroundColor = 'rgba(0, 123, 255, 0.1)';
+                        quote.style.padding = '20px';
+                        break;
+                    case 'classic':
+                        quote.style.borderLeftColor = '#6c757d';
+                        quote.style.backgroundColor = 'rgba(108, 117, 125, 0.1)';
+                        quote.style.fontFamily = 'Georgia, serif';
+                        quote.style.fontSize = '18px';
+                        break;
+                    default:
+                        quote.style.borderLeftColor = '#333';
+                        quote.style.backgroundColor = 'transparent';
+                        quote.style.padding = '0 0 0 20px';
+                        quote.style.fontFamily = 'inherit';
+                        quote.style.fontSize = 'inherit';
+                        break;
+                }
+            });
+        });
+    }
+}
+
+// 表格和表单互动功能
+function initInteractiveTableForm() {
+    // 表格数据交互
+    const tables = document.querySelectorAll('table');
+    tables.forEach(table => {
+        const cells = table.querySelectorAll('td');
+        cells.forEach(cell => {
+            cell.addEventListener('click', () => {
+                const originalText = cell.textContent;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = originalText;
+                input.style.width = '100%';
+                input.style.border = '1px solid #333';
+                input.style.padding = '5px';
+                
+                cell.textContent = '';
+                cell.appendChild(input);
+                input.focus();
+                
+                input.addEventListener('blur', () => {
+                    cell.textContent = input.value;
+                });
+                
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        cell.textContent = input.value;
+                    }
+                });
+            });
+        });
+    });
+    
+    // 表单验证交互
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        const inputs = form.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.borderColor = '#007bff';
+                input.style.boxShadow = '0 0 0 0.2rem rgba(0, 123, 255, 0.25)';
+            });
+            
+            input.addEventListener('blur', () => {
+                input.style.borderColor = '';
+                input.style.boxShadow = '';
+                
+                // 简单验证
+                if (input.required && !input.value) {
+                    input.style.borderColor = '#dc3545';
+                    input.style.boxShadow = '0 0 0 0.2rem rgba(220, 53, 69, 0.25)';
+                }
+                
+                if (input.type === 'email' && input.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(input.value)) {
+                        input.style.borderColor = '#dc3545';
+                        input.style.boxShadow = '0 0 0 0.2rem rgba(220, 53, 69, 0.25)';
+                    }
+                }
+            });
+        });
+        
+        // 表单提交
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (input.required && !input.value) {
+                    input.style.borderColor = '#dc3545';
+                    input.style.boxShadow = '0 0 0 0.2rem rgba(220, 53, 69, 0.25)';
+                    isValid = false;
+                }
+            });
+            
+            if (isValid) {
+                alert('表单提交成功！');
+                form.reset();
+            } else {
+                alert('请填写所有必填字段');
+            }
+        });
+    });
+}
+
+// 语义化标签可视化功能
+function initSemanticVisualization() {
+    const semanticNodes = document.querySelectorAll('.semantic-node');
+    const semanticTagInfo = document.querySelector('.semantic-tag-info');
+    
+    const tagInfo = {
+        'html': '根元素，包含整个HTML文档',
+        'head': '包含文档的元数据，如标题、样式等',
+        'body': '包含文档的主体内容',
+        'header': '页面或区块的头部，通常包含标题和导航',
+        'nav': '导航链接的容器',
+        'main': '文档的主要内容',
+        'section': '相关内容的区块',
+        'article': '独立的、完整的内容块',
+        'aside': '与主要内容相关的辅助信息',
+        'footer': '页面或区块的页脚，通常包含版权信息'
+    };
+    
+    semanticNodes.forEach(node => {
+        node.addEventListener('click', () => {
+            const tagName = node.textContent.toLowerCase();
+            if (tagInfo[tagName] && semanticTagInfo) {
+                semanticTagInfo.innerHTML = `
+                    <h4>${tagName.toUpperCase()} 标签</h4>
+                    <p>${tagInfo[tagName]}</p>
+                    <code>&lt;${tagName}&gt;...&lt;/${tagName}&gt;</code>
+                `;
+                
+                // 添加动画效果
+                semanticTagInfo.style.animation = 'none';
+                setTimeout(() => {
+                    semanticTagInfo.style.animation = 'fadeIn 0.5s ease forwards';
+                }, 10);
+            }
+        });
+    });
+}
+
+// 性能优化：使用防抖函数
+function debounce(func, wait) {
+    let timeout;
+    return function() {
+        const context = this;
+        const args = arguments;
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(context, args), wait);
+    };
+}
+
 // 页面加载完成后初始化所有功能
 document.addEventListener('DOMContentLoaded', () => {
+    // 初始化基本功能
     initTabs();
     initAccordion();
     highlightCode();
     initSmoothScroll();
     initThemeToggle();
+    
+    // 初始化编辑器和交互功能
     initCodeEditor();
     initInteractiveElements();
+    
+    // 初始化搜索功能
     initSearch();
+    
+    // 初始化创意展示功能
+    initCreativeTypography();
+    initInteractiveTableForm();
+    initSemanticVisualization();
+    
+    // 响应式调整
+    function handleResize() {
+        // 可以在这里添加响应式调整逻辑
+        console.log('Window resized');
+    }
+    
+    // 使用防抖优化 resize 事件
+    window.addEventListener('resize', debounce(handleResize, 200));
 });

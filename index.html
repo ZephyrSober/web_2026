@@ -36,13 +36,61 @@
             <h2>基本文本排版</h2>
             
             <h3>标题（Headings）</h3>
-            <div class="demo">
-                <h1>h1 - 一级标题</h1>
-                <h2>h2 - 二级标题</h2>
-                <h3>h3 - 三级标题</h3>
-                <h4>h4 - 四级标题</h4>
-                <h5>h5 - 五级标题</h5>
-                <h6>h6 - 六级标题</h6>
+            <div class="demo creative-demo">
+                <div class="heading-showcase">
+                    <div class="heading-item" data-level="1">
+                        <h1>h1 - 一级标题</h1>
+                        <div class="heading-info">
+                            <span class="heading-size">32px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                    <div class="heading-item" data-level="2">
+                        <h2>h2 - 二级标题</h2>
+                        <div class="heading-info">
+                            <span class="heading-size">24px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                    <div class="heading-item" data-level="3">
+                        <h3>h3 - 三级标题</h3>
+                        <div class="heading-info">
+                            <span class="heading-size">20px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                    <div class="heading-item" data-level="4">
+                        <h4>h4 - 四级标题</h4>
+                        <div class="heading-info">
+                            <span class="heading-size">16px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                    <div class="heading-item" data-level="5">
+                        <h5>h5 - 五级标题</h5>
+                        <div class="heading-info">
+                            <span class="heading-size">14px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                    <div class="heading-item" data-level="6">
+                        <h6>h6 - 六级标题</h6>
+                        <div class="heading-info">
+                            <span class="heading-size">12px</span>
+                            <span class="heading-weight">bold</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="heading-controls">
+                    <label for="heading-color">标题颜色：</label>
+                    <input type="color" id="heading-color" value="#333333">
+                    <label for="heading-align">对齐方式：</label>
+                    <select id="heading-align">
+                        <option value="left">左对齐</option>
+                        <option value="center">居中</option>
+                        <option value="right">右对齐</option>
+                    </select>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;h1&gt;h1 - 一级标题&lt;/h1&gt;
@@ -54,10 +102,20 @@
             </div>
             
             <h3>段落和文本格式</h3>
-            <div class="demo">
-                <p>这是一个普通段落。<strong>这是粗体文本</strong>，<em>这是斜体文本</em>，<u>这是下划线文本</u>。</p>
-                <p>这是另一个段落，包含<mark>标记文本</mark>和<del>删除线文本</del>。</p>
-                <p>这是一个包含<br>换行的段落。</p>
+            <div class="demo creative-demo">
+                <div class="text-showcase">
+                    <p class="text-example">这是一个普通段落。<strong>这是粗体文本</strong>，<em>这是斜体文本</em>，<u>这是下划线文本</u>。</p>
+                    <p class="text-example">这是另一个段落，包含<mark>标记文本</mark>和<del>删除线文本</del>。</p>
+                    <p class="text-example">这是一个包含<br>换行的段落。</p>
+                </div>
+                <div class="text-controls">
+                    <label for="text-size">字体大小：</label>
+                    <input type="range" id="text-size" min="12" max="24" value="16">
+                    <span id="text-size-value">16px</span>
+                    <label for="text-line-height">行高：</label>
+                    <input type="range" id="text-line-height" min="1" max="2" step="0.1" value="1.6">
+                    <span id="text-line-height-value">1.6</span>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;p&gt;这是一个普通段落。&lt;strong&gt;这是粗体文本&lt;/strong&gt;，&lt;em&gt;这是斜体文本&lt;/em&gt;，&lt;u&gt;这是下划线文本&lt;/u&gt;。&lt;/p&gt;
@@ -66,40 +124,57 @@
             </div>
             
             <h3>列表</h3>
-            <div class="demo">
-                <h4>无序列表</h4>
-                <ul>
-                    <li>列表项1</li>
-                    <li>列表项2
-                        <ul>
-                            <li>子列表项1</li>
-                            <li>子列表项2</li>
+            <div class="demo creative-demo">
+                <div class="list-showcase">
+                    <div class="list-type">
+                        <h4>无序列表</h4>
+                        <ul class="custom-list" data-type="disc">
+                            <li>列表项1</li>
+                            <li>列表项2
+                                <ul>
+                                    <li>子列表项1</li>
+                                    <li>子列表项2</li>
+                                </ul>
+                            </li>
+                            <li>列表项3</li>
                         </ul>
-                    </li>
-                    <li>列表项3</li>
-                </ul>
-                
-                <h4>有序列表</h4>
-                <ol>
-                    <li>第一项</li>
-                    <li>第二项
-                        <ol>
-                            <li>子项1</li>
-                            <li>子项2</li>
+                    </div>
+                    <div class="list-type">
+                        <h4>有序列表</h4>
+                        <ol class="custom-list" data-type="decimal">
+                            <li>第一项</li>
+                            <li>第二项
+                                <ol>
+                                    <li>子项1</li>
+                                    <li>子项2</li>
+                                </ol>
+                            </li>
+                            <li>第三项</li>
                         </ol>
-                    </li>
-                    <li>第三项</li>
-                </ol>
-                
-                <h4>定义列表</h4>
-                <dl>
-                    <dt>HTML</dt>
-                    <dd>超文本标记语言</dd>
-                    <dt>CSS</dt>
-                    <dd>层叠样式表</dd>
-                    <dt>JavaScript</dt>
-                    <dd>脚本语言</dd>
-                </dl>
+                    </div>
+                    <div class="list-type">
+                        <h4>定义列表</h4>
+                        <dl class="custom-list">
+                            <dt>HTML</dt>
+                            <dd>超文本标记语言</dd>
+                            <dt>CSS</dt>
+                            <dd>层叠样式表</dd>
+                            <dt>JavaScript</dt>
+                            <dd>脚本语言</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="list-controls">
+                    <label for="list-style">无序列表样式：</label>
+                    <select id="list-style">
+                        <option value="disc">圆点</option>
+                        <option value="circle">圆圈</option>
+                        <option value="square">方块</option>
+                    </select>
+                    <label for="list-padding">列表缩进：</label>
+                    <input type="range" id="list-padding" min="0" max="50" value="20">
+                    <span id="list-padding-value">20px</span>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;!-- 无序列表 --&gt;
@@ -138,12 +213,22 @@
             </div>
             
             <h3>引用</h3>
-            <div class="demo">
-                <blockquote>
-                    <p>这是一个区块引用，用于引用较长的文本内容。</p>
-                    <footer>— 引用来源</footer>
-                </blockquote>
-                <p>这是一个内联引用：<q>内联引用的内容</q>。</p>
+            <div class="demo creative-demo">
+                <div class="quote-showcase">
+                    <blockquote class="custom-quote">
+                        <p>这是一个区块引用，用于引用较长的文本内容。</p>
+                        <footer>— 引用来源</footer>
+                    </blockquote>
+                    <p>这是一个内联引用：<q class="custom-inline-quote">内联引用的内容</q>。</p>
+                </div>
+                <div class="quote-controls">
+                    <label for="quote-style">引用样式：</label>
+                    <select id="quote-style">
+                        <option value="default">默认</option>
+                        <option value="modern">现代</option>
+                        <option value="classic">经典</option>
+                    </select>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;blockquote&gt;
@@ -158,60 +243,64 @@
             <h2>表格和表单</h2>
             
             <h3>表格（Tables）</h3>
-            <div class="demo">
-                <h4>基本表格</h4>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>姓名</th>
-                            <th>年龄</th>
-                            <th>职业</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>张三</td>
-                            <td>25</td>
-                            <td>工程师</td>
-                        </tr>
-                        <tr>
-                            <td>李四</td>
-                            <td>30</td>
-                            <td>设计师</td>
-                        </tr>
-                        <tr>
-                            <td>王五</td>
-                            <td>28</td>
-                            <td>产品经理</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="demo creative-demo">
+                <div class="table-showcase">
+                    <h4>基本表格 <small>(点击单元格编辑)</small></h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>年龄</th>
+                                <th>职业</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>张三</td>
+                                <td>25</td>
+                                <td>工程师</td>
+                            </tr>
+                            <tr>
+                                <td>李四</td>
+                                <td>30</td>
+                                <td>设计师</td>
+                            </tr>
+                            <tr>
+                                <td>王五</td>
+                                <td>28</td>
+                                <td>产品经理</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
                 
-                <h4>带合并单元格的表格</h4>
-                <table>
-                    <thead>
-                        <tr>
-                            <th colspan="2">个人信息</th>
-                            <th>职业</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td rowspan="2">张三</td>
-                            <td>25</td>
-                            <td>工程师</td>
-                        </tr>
-                        <tr>
-                            <td>北京</td>
-                            <td>前端开发</td>
-                        </tr>
-                        <tr>
-                            <td>李四</td>
-                            <td>30</td>
-                            <td>设计师</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-showcase">
+                    <h4>带合并单元格的表格</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="2">个人信息</th>
+                                <th>职业</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2">张三</td>
+                                <td>25</td>
+                                <td>工程师</td>
+                            </tr>
+                            <tr>
+                                <td>北京</td>
+                                <td>前端开发</td>
+                            </tr>
+                            <tr>
+                                <td>李四</td>
+                                <td>30</td>
+                                <td>设计师</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;!-- 基本表格 --&gt;
@@ -260,70 +349,72 @@
             </div>
             
             <h3>表单（Forms）</h3>
-            <div class="demo">
-                <h4>基本表单</h4>
-                <form>
-                    <div>
-                        <label for="name">姓名：</label>
-                        <input type="text" id="name" name="name" placeholder="请输入姓名">
-                    </div>
-                    <div>
-                        <label for="email">邮箱：</label>
-                        <input type="email" id="email" name="email" placeholder="请输入邮箱">
-                    </div>
-                    <div>
-                        <label for="age">年龄：</label>
-                        <input type="number" id="age" name="age" min="1" max="100">
-                    </div>
-                    <div>
-                        <label for="gender">性别：</label>
-                        <select id="gender" name="gender">
-                            <option value="">请选择</option>
-                            <option value="male">男</option>
-                            <option value="female">女</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>兴趣爱好：</label>
-                        <input type="checkbox" id="hobby1" name="hobby" value="reading">
-                        <label for="hobby1">阅读</label>
-                        <input type="checkbox" id="hobby2" name="hobby" value="sports">
-                        <label for="hobby2">运动</label>
-                        <input type="checkbox" id="hobby3" name="hobby" value="music">
-                        <label for="hobby3">音乐</label>
-                    </div>
-                    <div>
-                        <label>学历：</label>
-                        <input type="radio" id="edu1" name="education" value="high">
-                        <label for="edu1">高中</label>
-                        <input type="radio" id="edu2" name="education" value="college">
-                        <label for="edu2">大学</label>
-                        <input type="radio" id="edu3" name="education" value="master">
-                        <label for="edu3">研究生</label>
-                    </div>
-                    <div>
-                        <label for="message">留言：</label>
-                        <textarea id="message" name="message" rows="4" placeholder="请输入留言"></textarea>
-                    </div>
-                    <div>
-                        <input type="checkbox" id="agree" name="agree">
-                        <label for="agree">我同意条款</label>
-                    </div>
-                    <div>
-                        <button type="submit">提交</button>
-                        <button type="reset">重置</button>
-                    </div>
-                </form>
+            <div class="demo creative-demo">
+                <div class="form-showcase">
+                    <h4>基本表单 <small>(实时验证)</small></h4>
+                    <form>
+                        <div>
+                            <label for="name">姓名：</label>
+                            <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+                        </div>
+                        <div>
+                            <label for="email">邮箱：</label>
+                            <input type="email" id="email" name="email" placeholder="请输入邮箱" required>
+                        </div>
+                        <div>
+                            <label for="age">年龄：</label>
+                            <input type="number" id="age" name="age" min="1" max="100">
+                        </div>
+                        <div>
+                            <label for="gender">性别：</label>
+                            <select id="gender" name="gender">
+                                <option value="">请选择</option>
+                                <option value="male">男</option>
+                                <option value="female">女</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>兴趣爱好：</label>
+                            <input type="checkbox" id="hobby1" name="hobby" value="reading">
+                            <label for="hobby1">阅读</label>
+                            <input type="checkbox" id="hobby2" name="hobby" value="sports">
+                            <label for="hobby2">运动</label>
+                            <input type="checkbox" id="hobby3" name="hobby" value="music">
+                            <label for="hobby3">音乐</label>
+                        </div>
+                        <div>
+                            <label>学历：</label>
+                            <input type="radio" id="edu1" name="education" value="high">
+                            <label for="edu1">高中</label>
+                            <input type="radio" id="edu2" name="education" value="college">
+                            <label for="edu2">大学</label>
+                            <input type="radio" id="edu3" name="education" value="master">
+                            <label for="edu3">研究生</label>
+                        </div>
+                        <div>
+                            <label for="message">留言：</label>
+                            <textarea id="message" name="message" rows="4" placeholder="请输入留言"></textarea>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="agree" name="agree" required>
+                            <label for="agree">我同意条款</label>
+                        </div>
+                        <div>
+                            <button type="submit">提交</button>
+                            <button type="reset">重置</button>
+                        </div>
+                    </form>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;form&gt;
     &lt;div&gt;
         &lt;label for="name"&gt;姓名：&lt;/label&gt;
-        &lt;input type="text" id="name" name="name" placeholder="请输入姓名"&gt;
+        &lt;input type="text" id="name" name="name" placeholder="请输入姓名" required&gt;
     &lt;/div&gt;
     &lt;div&gt;
         &lt;label for="email"&gt;邮箱：&lt;/label&gt;
-        &lt;input type="email" id="email" name="email" placeholder="请输入邮箱"&gt;
+        &lt;input type="email" id="email" name="email" placeholder="请输入邮箱" required&gt;
     &lt;/div&gt;
     &lt;div&gt;
         &lt;label for="age"&gt;年龄：&lt;/label&gt;
@@ -366,45 +457,31 @@
         <section id="semantic">
             <h2>语义化标签</h2>
             
-            <h3>语义化标签示例</h3>
-            <div class="semantic-demo">
-                <header>
-                    <h4>页面头部（header）</h4>
-                    <p>通常包含网站标题、导航等</p>
-                </header>
-                
-                <nav>
-                    <h4>导航（nav）</h4>
-                    <ul>
-                        <li><a href="#">首页</a></li>
-                        <li><a href="#">关于我们</a></li>
-                        <li><a href="#">联系我们</a></li>
-                    </ul>
-                </nav>
-                
-                <main>
-                    <h4>主要内容（main）</h4>
-                    
-                    <section>
-                        <h5>区块（section）</h5>
-                        <p>用于组织相关内容的区块</p>
-                    </section>
-                    
-                    <article>
-                        <h5>文章（article）</h5>
-                        <p>独立的、完整的内容块，如博客文章、新闻等</p>
-                    </article>
-                    
-                    <aside>
-                        <h5>侧边栏（aside）</h5>
-                        <p>与主要内容相关的辅助信息</p>
-                    </aside>
-                </main>
-                
-                <footer>
-                    <h4>页脚（footer）</h4>
-                    <p>通常包含版权信息、联系方式等</p>
-                </footer>
+            <h3>语义化标签可视化</h3>
+            <div class="demo creative-demo">
+                <div class="semantic-visualization">
+                    <h4>HTML语义化标签结构</h4>
+                    <div class="semantic-tree">
+                        <div class="semantic-node parent">HTML</div>
+                        <div class="semantic-children">
+                            <div class="semantic-node parent">HEAD</div>
+                            <div class="semantic-node parent">BODY</div>
+                        </div>
+                        <div class="semantic-children" style="margin-top: 30px;">
+                            <div class="semantic-node">HEADER</div>
+                            <div class="semantic-node">NAV</div>
+                            <div class="semantic-node">MAIN</div>
+                            <div class="semantic-node">SECTION</div>
+                            <div class="semantic-node">ARTICLE</div>
+                            <div class="semantic-node">ASIDE</div>
+                            <div class="semantic-node">FOOTER</div>
+                        </div>
+                    </div>
+                    <div class="semantic-tag-info">
+                        <h4>点击上方标签查看详细信息</h4>
+                        <p>语义化标签提供了更清晰的页面结构，有助于搜索引擎和屏幕阅读器理解内容。</p>
+                    </div>
+                </div>
             </div>
             <div class="code-example">
                 <pre><code>&lt;header&gt;
@@ -440,13 +517,25 @@
             </div>
             
             <h3>语义化标签的好处</h3>
-            <div class="demo">
-                <ul>
-                    <li><strong>提高可访问性</strong>：屏幕阅读器可以更好地理解页面结构</li>
-                    <li><strong>改善SEO</strong>：搜索引擎可以更好地理解内容的相关性</li>
-                    <li><strong>代码可读性</strong>：使代码结构更清晰，易于维护</li>
-                    <li><strong>未来兼容性</strong>：符合HTML5标准，具有更好的未来兼容性</li>
-                </ul>
+            <div class="demo creative-demo">
+                <div class="list-showcase">
+                    <div class="list-type">
+                        <h4>提高可访问性</h4>
+                        <p>屏幕阅读器可以更好地理解页面结构，为视障用户提供更好的体验。</p>
+                    </div>
+                    <div class="list-type">
+                        <h4>改善SEO</h4>
+                        <p>搜索引擎可以更好地理解内容的相关性，提高页面排名。</p>
+                    </div>
+                    <div class="list-type">
+                        <h4>代码可读性</h4>
+                        <p>使代码结构更清晰，易于维护和理解。</p>
+                    </div>
+                    <div class="list-type">
+                        <h4>未来兼容性</h4>
+                        <p>符合HTML5标准，具有更好的未来兼容性。</p>
+                    </div>
+                </div>
             </div>
         </section>
         
