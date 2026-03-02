@@ -1,0 +1,759 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    transition: background-color 0.3s ease;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 头部样式 */
+header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#search-input {
+    padding: 8px 12px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+
+#search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#search-input:focus {
+    outline: none;
+    width: 250px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#search-button {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    width: 300px;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.search-result-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-result-item:hover {
+    background-color: #f0f0f0;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.theme-button {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 深色主题下的搜索功能 */
+body.dark-theme #search-input {
+    border-color: #555;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+body.dark-theme #search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-theme #search-input:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-theme #search-button {
+    color: #e0e0e0;
+}
+
+body.dark-theme .search-results {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+body.dark-theme .search-result-item {
+    border-bottom-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-theme .search-result-item:hover {
+    background-color: #3a3a3a;
+}
+
+/* 深色主题 */
+body.dark-theme {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.dark-theme header {
+    background-color: #2d2d2d;
+}
+
+body.dark-theme section {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+body.dark-theme section:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-theme section h2 {
+    color: #e0e0e0;
+    border-bottom-color: #555;
+}
+
+body.dark-theme .code-example {
+    background-color: #252525;
+    border-left-color: #555;
+}
+
+body.dark-theme .demo {
+    background-color: #252525;
+}
+
+body.dark-theme th {
+    background-color: #3a3a3a;
+}
+
+body.dark-theme table, body.dark-theme th, body.dark-theme td {
+    border-color: #555;
+}
+
+body.dark-theme input, body.dark-theme select, body.dark-theme textarea {
+    background-color: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-theme .semantic-demo {
+    border-color: #555;
+}
+
+body.dark-theme .semantic-demo header {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+body.dark-theme .semantic-demo nav {
+    background-color: #333;
+}
+
+body.dark-theme .semantic-demo main {
+    background-color: #252525;
+}
+
+body.dark-theme .semantic-demo article {
+    background-color: #3a3a3a;
+    border-color: #555;
+}
+
+body.dark-theme .semantic-demo aside {
+    background-color: #333;
+}
+
+body.dark-theme .semantic-demo footer {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+body.dark-theme .tab-button {
+    background-color: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-theme .tab-button.active {
+    background-color: #555;
+}
+
+body.dark-theme .tab-content {
+    border-color: #555;
+    background-color: #2d2d2d;
+}
+
+body.dark-theme .accordion-item {
+    border-color: #555;
+}
+
+body.dark-theme .accordion-header {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+body.dark-theme .accordion-content {
+    background-color: #2d2d2d;
+}
+
+body.dark-theme footer {
+    background-color: #2d2d2d;
+}
+
+nav ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #555;
+}
+
+/* 主内容区域 */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+section:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+/* 代码示例样式 */
+.code-example {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    overflow-x: auto;
+    border-left: 4px solid #333;
+}
+
+.code-example pre {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 效果展示区域 */
+.demo {
+    background-color: #f0f0f0;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+/* 表格样式 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* 表单样式 */
+form {
+    margin: 15px 0;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* 语义化标签展示 */
+.semantic-demo {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.semantic-demo header {
+    background-color: #f2f2f2;
+    color: #333;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.semantic-demo nav {
+    background-color: #e0e0e0;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.semantic-demo main {
+    background-color: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 10px;
+    max-width: 100%;
+}
+
+.semantic-demo article {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+}
+
+.semantic-demo aside {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.semantic-demo footer {
+    background-color: #f2f2f2;
+    color: #333;
+    padding: 10px;
+    text-align: center;
+}
+
+/* 互动功能样式 */
+.interactive {
+    margin: 15px 0;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.tab-button {
+    padding: 10px 15px;
+    background-color: #f2f2f2;
+    border: 1px solid #ddd;
+    border-right: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.tab-button:last-child {
+    border-right: 1px solid #ddd;
+}
+
+.tab-button.active {
+    background-color: #333;
+    color: white;
+}
+
+.tab-content {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 0 0 5px 5px;
+}
+
+/* 折叠面板 */
+.accordion {
+    margin: 15px 0;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.accordion-header {
+    background-color: #f2f2f2;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-content {
+    padding: 0 10px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.active {
+    padding: 10px;
+    max-height: 200px;
+}
+
+/* 代码编辑器 */
+.editor-container {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.editor-tabs {
+    display: flex;
+    background-color: #f2f2f2;
+    border-bottom: 1px solid #ddd;
+}
+
+.editor-tab {
+    padding: 10px 15px;
+    background-color: #f2f2f2;
+    border: none;
+    border-right: 1px solid #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.editor-tab:last-child {
+    border-right: none;
+}
+
+.editor-tab.active {
+    background-color: #333;
+    color: white;
+}
+
+.editor-content {
+    position: relative;
+}
+
+.code-editor {
+    width: 100%;
+    height: 300px;
+    padding: 15px;
+    border: none;
+    resize: none;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+.preview-container {
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background-color: #f0f0f0;
+}
+
+.preview-frame {
+    width: 100%;
+    height: 300px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+}
+
+/* 深色主题下的代码编辑器 */
+body.dark-theme .editor-container {
+    border-color: #555;
+}
+
+body.dark-theme .editor-tabs {
+    background-color: #3a3a3a;
+    border-bottom-color: #555;
+}
+
+body.dark-theme .editor-tab {
+    background-color: #3a3a3a;
+    border-right-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-theme .editor-tab.active {
+    background-color: #555;
+}
+
+body.dark-theme .code-editor {
+    background-color: #252525;
+    color: #e0e0e0;
+}
+
+body.dark-theme .preview-container {
+    background-color: #252525;
+    border-top-color: #555;
+}
+
+body.dark-theme .preview-frame {
+    border-color: #555;
+    background-color: #1a1a1a;
+}
+
+/* 交互式HTML元素演示 */
+.element-tabs {
+    display: flex;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.element-tab {
+    padding: 10px 15px;
+    background-color: #f2f2f2;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-right: 5px;
+}
+
+.element-tab.active {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}
+
+.element-demo {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.demo-controls {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.demo-controls div {
+    margin-bottom: 10px;
+}
+
+.demo-controls label {
+    display: inline-block;
+    width: 120px;
+    font-weight: bold;
+}
+
+.demo-controls input[type="text"],
+.demo-controls select {
+    width: 200px;
+    padding: 5px;
+}
+
+.demo-result {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.demo-button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 深色主题下的交互式元素演示 */
+body.dark-theme .element-tab {
+    background-color: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-theme .element-tab.active {
+    background-color: #555;
+    border-color: #555;
+}
+
+body.dark-theme .element-demo {
+    border-color: #555;
+    background-color: #2d2d2d;
+}
+
+body.dark-theme .demo-controls {
+    background-color: #252525;
+}
+
+body.dark-theme .demo-result {
+    background-color: #3a3a3a;
+    border-color: #555;
+}
+
+body.dark-theme .demo-button {
+    background-color: #555;
+}
+
+/* 页脚样式 */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    nav ul li {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        border-right: 1px solid #ddd;
+        border-bottom: none;
+    }
+    
+    .tab-button:last-child {
+        border-bottom: 1px solid #ddd;
+    }
+}

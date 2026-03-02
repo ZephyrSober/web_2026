@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML排版效果展示</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>HTML排版效果展示</h1>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索HTML元素...">
+                    <button id="search-button">🔍</button>
+                </div>
+                <button id="theme-toggle" class="theme-button">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#basic">基本排版</a></li>
+                <li><a href="#table-form">表格表单</a></li>
+                <li><a href="#semantic">语义化标签</a></li>
+                <li><a href="#interaction">互动功能</a></li>
+            </ul>
+        </nav>
+        <div id="search-results" class="search-results"></div>
+    </header>
+    
+    <main>
+        <section id="basic">
+            <h2>基本文本排版</h2>
+            
+            <h3>标题（Headings）</h3>
+            <div class="demo">
+                <h1>h1 - 一级标题</h1>
+                <h2>h2 - 二级标题</h2>
+                <h3>h3 - 三级标题</h3>
+                <h4>h4 - 四级标题</h4>
+                <h5>h5 - 五级标题</h5>
+                <h6>h6 - 六级标题</h6>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;h1&gt;h1 - 一级标题&lt;/h1&gt;
+&lt;h2&gt;h2 - 二级标题&lt;/h2&gt;
+&lt;h3&gt;h3 - 三级标题&lt;/h3&gt;
+&lt;h4&gt;h4 - 四级标题&lt;/h4&gt;
+&lt;h5&gt;h5 - 五级标题&lt;/h5&gt;
+&lt;h6&gt;h6 - 六级标题&lt;/h6&gt;</code></pre>
+            </div>
+            
+            <h3>段落和文本格式</h3>
+            <div class="demo">
+                <p>这是一个普通段落。<strong>这是粗体文本</strong>，<em>这是斜体文本</em>，<u>这是下划线文本</u>。</p>
+                <p>这是另一个段落，包含<mark>标记文本</mark>和<del>删除线文本</del>。</p>
+                <p>这是一个包含<br>换行的段落。</p>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;p&gt;这是一个普通段落。&lt;strong&gt;这是粗体文本&lt;/strong&gt;，&lt;em&gt;这是斜体文本&lt;/em&gt;，&lt;u&gt;这是下划线文本&lt;/u&gt;。&lt;/p&gt;
+&lt;p&gt;这是另一个段落，包含&lt;mark&gt;标记文本&lt;/mark&gt;和&lt;del&gt;删除线文本&lt;/del&gt;。&lt;/p&gt;
+&lt;p&gt;这是一个包含&lt;br&gt;换行的段落。&lt;/p&gt;</code></pre>
+            </div>
+            
+            <h3>列表</h3>
+            <div class="demo">
+                <h4>无序列表</h4>
+                <ul>
+                    <li>列表项1</li>
+                    <li>列表项2
+                        <ul>
+                            <li>子列表项1</li>
+                            <li>子列表项2</li>
+                        </ul>
+                    </li>
+                    <li>列表项3</li>
+                </ul>
+                
+                <h4>有序列表</h4>
+                <ol>
+                    <li>第一项</li>
+                    <li>第二项
+                        <ol>
+                            <li>子项1</li>
+                            <li>子项2</li>
+                        </ol>
+                    </li>
+                    <li>第三项</li>
+                </ol>
+                
+                <h4>定义列表</h4>
+                <dl>
+                    <dt>HTML</dt>
+                    <dd>超文本标记语言</dd>
+                    <dt>CSS</dt>
+                    <dd>层叠样式表</dd>
+                    <dt>JavaScript</dt>
+                    <dd>脚本语言</dd>
+                </dl>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;!-- 无序列表 --&gt;
+&lt;ul&gt;
+    &lt;li&gt;列表项1&lt;/li&gt;
+    &lt;li&gt;列表项2
+        &lt;ul&gt;
+            &lt;li&gt;子列表项1&lt;/li&gt;
+            &lt;li&gt;子列表项2&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;列表项3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 有序列表 --&gt;
+&lt;ol&gt;
+    &lt;li&gt;第一项&lt;/li&gt;
+    &lt;li&gt;第二项
+        &lt;ol&gt;
+            &lt;li&gt;子项1&lt;/li&gt;
+            &lt;li&gt;子项2&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/li&gt;
+    &lt;li&gt;第三项&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 定义列表 --&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;超文本标记语言&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;层叠样式表&lt;/dd&gt;
+    &lt;dt&gt;JavaScript&lt;/dt&gt;
+    &lt;dd&gt;脚本语言&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            </div>
+            
+            <h3>引用</h3>
+            <div class="demo">
+                <blockquote>
+                    <p>这是一个区块引用，用于引用较长的文本内容。</p>
+                    <footer>— 引用来源</footer>
+                </blockquote>
+                <p>这是一个内联引用：<q>内联引用的内容</q>。</p>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;blockquote&gt;
+    &lt;p&gt;这是一个区块引用，用于引用较长的文本内容。&lt;/p&gt;
+    &lt;footer&gt;— 引用来源&lt;/footer&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;这是一个内联引用：&lt;q&gt;内联引用的内容&lt;/q&gt;。&lt;/p&gt;</code></pre>
+            </div>
+        </section>
+        
+        <section id="table-form">
+            <h2>表格和表单</h2>
+            
+            <h3>表格（Tables）</h3>
+            <div class="demo">
+                <h4>基本表格</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>年龄</th>
+                            <th>职业</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>张三</td>
+                            <td>25</td>
+                            <td>工程师</td>
+                        </tr>
+                        <tr>
+                            <td>李四</td>
+                            <td>30</td>
+                            <td>设计师</td>
+                        </tr>
+                        <tr>
+                            <td>王五</td>
+                            <td>28</td>
+                            <td>产品经理</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h4>带合并单元格的表格</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">个人信息</th>
+                            <th>职业</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">张三</td>
+                            <td>25</td>
+                            <td>工程师</td>
+                        </tr>
+                        <tr>
+                            <td>北京</td>
+                            <td>前端开发</td>
+                        </tr>
+                        <tr>
+                            <td>李四</td>
+                            <td>30</td>
+                            <td>设计师</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;!-- 基本表格 --&gt;
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;姓名&lt;/th&gt;
+            &lt;th&gt;年龄&lt;/th&gt;
+            &lt;th&gt;职业&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;张三&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;工程师&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;李四&lt;/td&gt;
+            &lt;td&gt;30&lt;/td&gt;
+            &lt;td&gt;设计师&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;!-- 带合并单元格的表格 --&gt;
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th colspan="2"&gt;个人信息&lt;/th&gt;
+            &lt;th&gt;职业&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td rowspan="2"&gt;张三&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;工程师&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;北京&lt;/td&gt;
+            &lt;td&gt;前端开发&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+            
+            <h3>表单（Forms）</h3>
+            <div class="demo">
+                <h4>基本表单</h4>
+                <form>
+                    <div>
+                        <label for="name">姓名：</label>
+                        <input type="text" id="name" name="name" placeholder="请输入姓名">
+                    </div>
+                    <div>
+                        <label for="email">邮箱：</label>
+                        <input type="email" id="email" name="email" placeholder="请输入邮箱">
+                    </div>
+                    <div>
+                        <label for="age">年龄：</label>
+                        <input type="number" id="age" name="age" min="1" max="100">
+                    </div>
+                    <div>
+                        <label for="gender">性别：</label>
+                        <select id="gender" name="gender">
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>兴趣爱好：</label>
+                        <input type="checkbox" id="hobby1" name="hobby" value="reading">
+                        <label for="hobby1">阅读</label>
+                        <input type="checkbox" id="hobby2" name="hobby" value="sports">
+                        <label for="hobby2">运动</label>
+                        <input type="checkbox" id="hobby3" name="hobby" value="music">
+                        <label for="hobby3">音乐</label>
+                    </div>
+                    <div>
+                        <label>学历：</label>
+                        <input type="radio" id="edu1" name="education" value="high">
+                        <label for="edu1">高中</label>
+                        <input type="radio" id="edu2" name="education" value="college">
+                        <label for="edu2">大学</label>
+                        <input type="radio" id="edu3" name="education" value="master">
+                        <label for="edu3">研究生</label>
+                    </div>
+                    <div>
+                        <label for="message">留言：</label>
+                        <textarea id="message" name="message" rows="4" placeholder="请输入留言"></textarea>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="agree" name="agree">
+                        <label for="agree">我同意条款</label>
+                    </div>
+                    <div>
+                        <button type="submit">提交</button>
+                        <button type="reset">重置</button>
+                    </div>
+                </form>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;form&gt;
+    &lt;div&gt;
+        &lt;label for="name"&gt;姓名：&lt;/label&gt;
+        &lt;input type="text" id="name" name="name" placeholder="请输入姓名"&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="email"&gt;邮箱：&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" placeholder="请输入邮箱"&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="age"&gt;年龄：&lt;/label&gt;
+        &lt;input type="number" id="age" name="age" min="1" max="100"&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="gender"&gt;性别：&lt;/label&gt;
+        &lt;select id="gender" name="gender"&gt;
+            &lt;option value=""&gt;请选择&lt;/option&gt;
+            &lt;option value="male"&gt;男&lt;/option&gt;
+            &lt;option value="female"&gt;女&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label&gt;兴趣爱好：&lt;/label&gt;
+        &lt;input type="checkbox" id="hobby1" name="hobby" value="reading"&gt;
+        &lt;label for="hobby1"&gt;阅读&lt;/label&gt;
+        &lt;input type="checkbox" id="hobby2" name="hobby" value="sports"&gt;
+        &lt;label for="hobby2"&gt;运动&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label&gt;学历：&lt;/label&gt;
+        &lt;input type="radio" id="edu1" name="education" value="high"&gt;
+        &lt;label for="edu1"&gt;高中&lt;/label&gt;
+        &lt;input type="radio" id="edu2" name="education" value="college"&gt;
+        &lt;label for="edu2"&gt;大学&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;label for="message"&gt;留言：&lt;/label&gt;
+        &lt;textarea id="message" name="message" rows="4" placeholder="请输入留言"&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;button type="submit"&gt;提交&lt;/button&gt;
+        &lt;button type="reset"&gt;重置&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </section>
+        
+        <section id="semantic">
+            <h2>语义化标签</h2>
+            
+            <h3>语义化标签示例</h3>
+            <div class="semantic-demo">
+                <header>
+                    <h4>页面头部（header）</h4>
+                    <p>通常包含网站标题、导航等</p>
+                </header>
+                
+                <nav>
+                    <h4>导航（nav）</h4>
+                    <ul>
+                        <li><a href="#">首页</a></li>
+                        <li><a href="#">关于我们</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </nav>
+                
+                <main>
+                    <h4>主要内容（main）</h4>
+                    
+                    <section>
+                        <h5>区块（section）</h5>
+                        <p>用于组织相关内容的区块</p>
+                    </section>
+                    
+                    <article>
+                        <h5>文章（article）</h5>
+                        <p>独立的、完整的内容块，如博客文章、新闻等</p>
+                    </article>
+                    
+                    <aside>
+                        <h5>侧边栏（aside）</h5>
+                        <p>与主要内容相关的辅助信息</p>
+                    </aside>
+                </main>
+                
+                <footer>
+                    <h4>页脚（footer）</h4>
+                    <p>通常包含版权信息、联系方式等</p>
+                </footer>
+            </div>
+            <div class="code-example">
+                <pre><code>&lt;header&gt;
+    &lt;h1&gt;网站标题&lt;/h1&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;关于我们&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;section&gt;
+        &lt;h2&gt;区块标题&lt;/h2&gt;
+        &lt;p&gt;区块内容&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;article&gt;
+        &lt;h2&gt;文章标题&lt;/h2&gt;
+        &lt;p&gt;文章内容&lt;/p&gt;
+    &lt;/article&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;侧边栏&lt;/h3&gt;
+        &lt;p&gt;侧边栏内容&lt;/p&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 网站名称&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            </div>
+            
+            <h3>语义化标签的好处</h3>
+            <div class="demo">
+                <ul>
+                    <li><strong>提高可访问性</strong>：屏幕阅读器可以更好地理解页面结构</li>
+                    <li><strong>改善SEO</strong>：搜索引擎可以更好地理解内容的相关性</li>
+                    <li><strong>代码可读性</strong>：使代码结构更清晰，易于维护</li>
+                    <li><strong>未来兼容性</strong>：符合HTML5标准，具有更好的未来兼容性</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="interaction">
+            <h2>互动功能</h2>
+            
+            <h3>选项卡（Tabs）</h3>
+            <div class="interactive">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="tab1">HTML</button>
+                    <button class="tab-button" data-tab="tab2">CSS</button>
+                    <button class="tab-button" data-tab="tab3">JavaScript</button>
+                </div>
+                <div id="tab1" class="tab-content">
+                    <h4>HTML</h4>
+                    <p>HTML是超文本标记语言，用于创建网页的结构。</p>
+                    <div class="code-example">
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;页面标题&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+                <div id="tab2" class="tab-content" style="display: none;">
+                    <h4>CSS</h4>
+                    <p>CSS是层叠样式表，用于控制网页的样式和布局。</p>
+                    <div class="code-example">
+                        <pre><code>body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #000;
+    font-size: 24px;
+}</code></pre>
+                    </div>
+                </div>
+                <div id="tab3" class="tab-content" style="display: none;">
+                    <h4>JavaScript</h4>
+                    <p>JavaScript是一种脚本语言，用于为网页添加交互功能。</p>
+                    <div class="code-example">
+                        <pre><code>document.addEventListener('DOMContentLoaded', function() {
+    console.log('页面加载完成');
+    
+    // 添加点击事件
+    document.querySelector('button').addEventListener('click', function() {
+        alert('按钮被点击了！');
+    });
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>代码编辑器</h3>
+            <div class="interactive">
+                <div class="editor-container">
+                    <div class="editor-tabs">
+                        <button class="editor-tab active" data-editor="html">HTML</button>
+                        <button class="editor-tab" data-editor="css">CSS</button>
+                        <button class="editor-tab" data-editor="js">JavaScript</button>
+                    </div>
+                    <div class="editor-content">
+                        <textarea id="html-editor" class="code-editor" placeholder="输入HTML代码...">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;预览&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;这是一个实时预览示例&lt;/p&gt;
+    &lt;button id="demo-button"&gt;点击我&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                        <textarea id="css-editor" class="code-editor" style="display: none;" placeholder="输入CSS代码...">body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #555;
+}</textarea>
+                        <textarea id="js-editor" class="code-editor" style="display: none;" placeholder="输入JavaScript代码...">document.getElementById('demo-button').addEventListener('click', function() {
+    alert('按钮被点击了！');
+});</textarea>
+                    </div>
+                    <div class="preview-container">
+                        <h4>实时预览</h4>
+                        <iframe id="preview-frame" class="preview-frame"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>交互式HTML元素演示</h3>
+            <div class="interactive">
+                <div class="element-tabs">
+                    <button class="element-tab active" data-element="button">按钮</button>
+                    <button class="element-tab" data-element="input">输入框</button>
+                    <button class="element-tab" data-element="table">表格</button>
+                </div>
+                <div class="element-content">
+                    <!-- 按钮演示 -->
+                    <div id="button-demo" class="element-demo">
+                        <h4>按钮（Button）</h4>
+                        <div class="demo-controls">
+                            <div>
+                                <label for="button-text">按钮文本：</label>
+                                <input type="text" id="button-text" value="点击我">
+                            </div>
+                            <div>
+                                <label for="button-color">按钮颜色：</label>
+                                <input type="color" id="button-color" value="#333333">
+                            </div>
+                            <div>
+                                <label for="button-size">按钮大小：</label>
+                                <select id="button-size">
+                                    <option value="small">小</option>
+                                    <option value="medium" selected>中</option>
+                                    <option value="large">大</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="demo-result">
+                            <button id="demo-button-element" class="demo-button">点击我</button>
+                        </div>
+                        <div class="code-example">
+                            <pre><code id="button-code">&lt;button style="background-color: #333333; padding: 10px 15px; font-size: 16px;"&gt;点击我&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <!-- 输入框演示 -->
+                    <div id="input-demo" class="element-demo" style="display: none;">
+                        <h4>输入框（Input）</h4>
+                        <div class="demo-controls">
+                            <div>
+                                <label for="input-type">输入类型：</label>
+                                <select id="input-type">
+                                    <option value="text" selected>文本</option>
+                                    <option value="email">邮箱</option>
+                                    <option value="password">密码</option>
+                                    <option value="number">数字</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="input-placeholder">占位文本：</label>
+                                <input type="text" id="input-placeholder" value="请输入内容">
+                            </div>
+                            <div>
+                                <label for="input-width">宽度：</label>
+                                <input type="range" id="input-width" min="100" max="500" value="300">
+                                <span id="input-width-value">300px</span>
+                            </div>
+                        </div>
+                        <div class="demo-result">
+                            <input type="text" id="demo-input-element" placeholder="请输入内容" style="width: 300px;">
+                        </div>
+                        <div class="code-example">
+                            <pre><code id="input-code">&lt;input type="text" placeholder="请输入内容" style="width: 300px;"&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <!-- 表格演示 -->
+                    <div id="table-demo" class="element-demo" style="display: none;">
+                        <h4>表格（Table）</h4>
+                        <div class="demo-controls">
+                            <div>
+                                <label for="table-rows">行数：</label>
+                                <input type="number" id="table-rows" min="1" max="10" value="3">
+                            </div>
+                            <div>
+                                <label for="table-cols">列数：</label>
+                                <input type="number" id="table-cols" min="1" max="10" value="3">
+                            </div>
+                            <div>
+                                <label for="table-border">边框：</label>
+                                <input type="checkbox" id="table-border" checked>
+                            </div>
+                        </div>
+                        <div class="demo-result">
+                            <table id="demo-table-element" border="1">
+                                <tr><td>1,1</td><td>1,2</td><td>1,3</td></tr>
+                                <tr><td>2,1</td><td>2,2</td><td>2,3</td></tr>
+                                <tr><td>3,1</td><td>3,2</td><td>3,3</td></tr>
+                            </table>
+                        </div>
+                        <div class="code-example">
+                            <pre><code id="table-code">&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;td&gt;1,1&lt;/td&gt;&lt;td&gt;1,2&lt;/td&gt;&lt;td&gt;1,3&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;2,1&lt;/td&gt;&lt;td&gt;2,2&lt;/td&gt;&lt;td&gt;2,3&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;3,1&lt;/td&gt;&lt;td&gt;3,2&lt;/td&gt;&lt;td&gt;3,3&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>折叠面板（Accordion）</h3>
+            <div class="interactive">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>什么是HTML？</span>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>HTML（超文本标记语言）是用于创建网页的标准标记语言。它描述了网页的结构，使用一系列元素来标记内容。</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>什么是CSS？</span>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>CSS（层叠样式表）是一种样式表语言，用于描述HTML或XML文档的呈现方式。它控制元素的外观，如颜色、字体、布局等。</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>什么是JavaScript？</span>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>JavaScript是一种高级的、解释型的编程语言。它是Web的核心技术之一，用于为网页添加交互功能，如响应用户操作、动态更新内容等。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 HTML排版效果展示</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
