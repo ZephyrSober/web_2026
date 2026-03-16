@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户注册 | Sign Up</title>
+    <style>
+      :root {
+        --bg-1: #0b1020;
+        --bg-2: #15223d;
+        --bg-3: #173b4f;
+        --card-bg: rgba(255, 255, 255, 0.13);
+        --card-border: rgba(255, 255, 255, 0.3);
+        --text-primary: #f5f8ff;
+        --text-secondary: #c7d4f8;
+        --danger: #ff8aa1;
+        --success: #7ef1c0;
+        --shadow: 0 25px 60px rgba(5, 10, 27, 0.45);
+        --radius-lg: 24px;
+        --radius-md: 14px;
+        --motion-fast: 180ms;
+        --motion-mid: 320ms;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+        color: var(--text-primary);
+        background: linear-gradient(140deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      }
+
+      a,
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 28px 16px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .ambient {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(4px);
+        opacity: 0.5;
+        z-index: -1;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .ambient-a {
+        width: 340px;
+        height: 340px;
+        top: -80px;
+        left: -80px;
+        background: radial-gradient(circle, #4ce1d6 0%, rgba(76, 225, 214, 0.03) 70%);
+      }
+
+      .ambient-b {
+        width: 380px;
+        height: 380px;
+        right: -120px;
+        top: 22%;
+        background: radial-gradient(circle, #77a7ff 0%, rgba(119, 167, 255, 0.03) 70%);
+        animation-delay: 1.3s;
+      }
+
+      .ambient-c {
+        width: 300px;
+        height: 300px;
+        bottom: -120px;
+        left: 20%;
+        background: radial-gradient(circle, #5ef2b4 0%, rgba(94, 242, 180, 0.03) 70%);
+        animation-delay: 2.4s;
+      }
+
+      .nav-back {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        color: var(--text-primary);
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(14px);
+      }
+
+      .register-card {
+        width: min(560px, 100%);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        animation: card-enter var(--motion-mid) ease-out both;
+      }
+
+      .card-header {
+        margin-bottom: 22px;
+      }
+
+      .badge {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        color: #d7e6ff;
+        letter-spacing: 0.06em;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .card-header h1 {
+        margin: 0;
+        font-size: clamp(30px, 5vw, 40px);
+        line-height: 1.1;
+      }
+
+      .card-header p {
+        margin: 8px 0 0;
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      .register-form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .field-label small {
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .field-input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(9, 18, 38, 0.42);
+        color: var(--text-primary);
+        font-size: 15px;
+        outline: none;
+        transition:
+          border-color var(--motion-fast) ease,
+          transform var(--motion-fast) ease,
+          box-shadow var(--motion-fast) ease;
+      }
+
+      .field-input::placeholder {
+        color: #afbddf;
+      }
+
+      .field-input:focus {
+        border-color: #91b4ff;
+        transform: translateY(-1px);
+        box-shadow: 0 0 0 4px rgba(145, 180, 255, 0.2);
+      }
+
+      .field-input--error,
+      .field-input--error:focus {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 4px rgba(255, 138, 161, 0.2);
+      }
+
+      .field-error {
+        margin: 0;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      .submit-btn {
+        margin-top: 8px;
+        width: 100%;
+        border: none;
+        border-radius: var(--radius-md);
+        padding: 13px 14px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #0a1930;
+        background: linear-gradient(120deg, #7be3ff, #80ffc3);
+        cursor: pointer;
+        transition:
+          transform var(--motion-fast) ease,
+          filter var(--motion-fast) ease,
+          opacity var(--motion-fast) ease;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px) scale(1.01);
+        filter: saturate(1.1);
+      }
+
+      .submit-btn:active:not(:disabled) {
+        transform: translateY(0) scale(0.99);
+      }
+
+      .submit-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      .submit-message {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        border: 1px solid transparent;
+      }
+
+      .submit-message--ok {
+        color: var(--success);
+        border-color: rgba(126, 241, 192, 0.45);
+        background: rgba(126, 241, 192, 0.12);
+      }
+
+      .submit-message--error {
+        color: var(--danger);
+        border-color: rgba(255, 138, 161, 0.45);
+        background: rgba(255, 138, 161, 0.1);
+      }
+
+      @keyframes card-enter {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-12px) translateX(6px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .register-card {
+          padding: 24px 16px;
+          border-radius: 20px;
+        }
+
+        .nav-back {
+          top: 16px;
+          left: 16px;
+        }
+
+        .card-header h1 {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+      <div class="ambient ambient-c"></div>
+
+      <a class="nav-back" href="./index.html">返回产品主页</a>
+
+      <section class="register-card" aria-label="用户注册表单 User Registration">
+        <header class="card-header">
+          <p class="badge">Create Account</p>
+          <h1>用户注册</h1>
+          <p>Join us and build something beautiful.</p>
+        </header>
+
+        <form class="register-form" id="registerForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="username">
+              <span>用户名</span>
+              <small>Username</small>
+            </label>
+            <input
+              id="username"
+              class="field-input"
+              type="text"
+              placeholder="请输入用户名"
+              autocomplete="username"
+            />
+            <p class="field-error" id="username-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">
+              <span>邮箱</span>
+              <small>Email</small>
+            </label>
+            <input
+              id="email"
+              class="field-input"
+              type="email"
+              placeholder="name@example.com"
+              autocomplete="email"
+            />
+            <p class="field-error" id="email-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">
+              <span>手机号</span>
+              <small>Mobile</small>
+            </label>
+            <input
+              id="phone"
+              class="field-input"
+              type="tel"
+              placeholder="请输入11位手机号"
+              autocomplete="tel"
+            />
+            <p class="field-error" id="phone-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="password">
+              <span>密码</span>
+              <small>Password</small>
+            </label>
+            <input
+              id="password"
+              class="field-input"
+              type="password"
+              placeholder="至少8位，包含字母和数字"
+              autocomplete="new-password"
+            />
+            <p class="field-error" id="password-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="confirm-password">
+              <span>确认密码</span>
+              <small>Confirm Password</small>
+            </label>
+            <input
+              id="confirm-password"
+              class="field-input"
+              type="password"
+              placeholder="请再次输入密码"
+              autocomplete="new-password"
+            />
+            <p class="field-error" id="confirm-password-error" role="alert" hidden></p>
+          </div>
+
+          <button class="submit-btn" id="submitButton" type="submit" disabled>注册 / Sign Up</button>
+        </form>
+
+        <p class="submit-message" id="submitMessage" role="status" hidden></p>
+      </section>
+    </main>
+
+    <script>
+      const fields = {
+        username: document.getElementById("username"),
+        email: document.getElementById("email"),
+        phone: document.getElementById("phone"),
+        password: document.getElementById("password"),
+        confirmPassword: document.getElementById("confirm-password")
+      };
+
+      const errorEls = {
+        username: document.getElementById("username-error"),
+        email: document.getElementById("email-error"),
+        phone: document.getElementById("phone-error"),
+        password: document.getElementById("password-error"),
+        confirmPassword: document.getElementById("confirm-password-error")
+      };
+
+      const touched = {
+        username: false,
+        email: false,
+        phone: false,
+        password: false,
+        confirmPassword: false
+      };
+
+      const form = document.getElementById("registerForm");
+      const submitButton = document.getElementById("submitButton");
+      const submitMessage = document.getElementById("submitMessage");
+
+      const usernamePattern = /^[a-zA-Z0-9_]{2,20}$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^1[3-9]\d{9}$/;
+      const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+      function validators() {
+        return {
+          username: validateUsername(fields.username.value),
+          email: validateEmail(fields.email.value),
+          phone: validatePhone(fields.phone.value),
+          password: validatePassword(fields.password.value),
+          confirmPassword: validateConfirmPassword(fields.confirmPassword.value)
+        };
+      }
+
+      function validateUsername(value) {
+        if (!value) return "请输入用户名 / Please enter username";
+        if (!usernamePattern.test(value)) return "2-20位字母/数字/下划线 / Use 2-20 letters, numbers or _";
+        return "";
+      }
+
+      function validateEmail(value) {
+        if (!value) return "请输入邮箱 / Please enter email";
+        if (!emailPattern.test(value)) return "邮箱格式不正确 / Invalid email format";
+        return "";
+      }
+
+      function validatePhone(value) {
+        if (!value) return "请输入手机号 / Please enter mobile number";
+        if (!phonePattern.test(value)) return "请输入有效的11位中国大陆手机号 / Invalid CN mobile number";
+        return "";
+      }
+
+      function validatePassword(value) {
+        if (!value) return "请输入密码 / Please enter password";
+        if (!passwordPattern.test(value)) return "至少8位且包含字母和数字 / Min 8 chars with letters and numbers";
+        return "";
+      }
+
+      function validateConfirmPassword(value) {
+        if (!value) return "请再次输入密码 / Please confirm password";
+        if (value !== fields.password.value) return "两次密码输入不一致 / Passwords do not match";
+        return "";
+      }
+
+      function setFieldState(name, message, visible) {
+        const input = fields[name];
+        const errorEl = errorEls[name];
+
+        if (message && visible) {
+          input.classList.add("field-input--error");
+          input.setAttribute("aria-invalid", "true");
+          input.setAttribute("aria-describedby", `${input.id}-error`);
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        } else {
+          input.classList.remove("field-input--error");
+          input.setAttribute("aria-invalid", "false");
+          input.removeAttribute("aria-describedby");
+          errorEl.textContent = "";
+          errorEl.hidden = true;
+        }
+      }
+
+      function renderErrors(forceAll) {
+        const errors = validators();
+        Object.keys(errors).forEach((name) => {
+          const visible = forceAll || touched[name];
+          setFieldState(name, errors[name], visible);
+        });
+        submitButton.disabled = Object.values(errors).some(Boolean);
+        return errors;
+      }
+
+      function showMessage(type, message) {
+        submitMessage.hidden = false;
+        submitMessage.textContent = message;
+        submitMessage.className = `submit-message ${type === "success" ? "submit-message--ok" : "submit-message--error"}`;
+      }
+
+      async function submitRegister(payload) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+
+        const forcedFail = payload.email.toLowerCase().includes("fail");
+        const randomFail = Math.random() < 0.15;
+
+        if (forcedFail || randomFail) {
+          return {
+            ok: false,
+            message: "注册失败，请稍后重试。Registration failed. Please try again."
+          };
+        }
+
+        return {
+          ok: true,
+          message: "注册成功，欢迎加入！Registration successful."
+        };
+      }
+
+      Object.entries(fields).forEach(([name, input]) => {
+        input.addEventListener("input", () => {
+          if (name === "password" && touched.confirmPassword) {
+            renderErrors(false);
+          } else if (touched[name]) {
+            renderErrors(false);
+          } else {
+            submitButton.disabled = Object.values(validators()).some(Boolean);
+          }
+        });
+
+        input.addEventListener("blur", () => {
+          touched[name] = true;
+          renderErrors(false);
+        });
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        Object.keys(touched).forEach((name) => {
+          touched[name] = true;
+        });
+
+        const errors = renderErrors(true);
+        if (Object.values(errors).some(Boolean)) {
+          showMessage("error", "请先修正表单错误后再提交。Please fix validation errors first.");
+          return;
+        }
+
+        submitMessage.hidden = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "提交中... / Submitting...";
+
+        const payload = {
+          username: fields.username.value.trim(),
+          email: fields.email.value.trim(),
+          phone: fields.phone.value.trim(),
+          password: fields.password.value,
+          confirmPassword: fields.confirmPassword.value
+        };
+
+        try {
+          const result = await submitRegister(payload);
+          showMessage(result.ok ? "success" : "error", result.message);
+
+          if (result.ok) {
+            form.reset();
+            Object.keys(touched).forEach((name) => {
+              touched[name] = false;
+              setFieldState(name, "", false);
+            });
+          }
+        } catch (error) {
+          showMessage("error", "网络异常，请稍后再试。Network error, please try again.");
+        } finally {
+          submitButton.textContent = "注册 / Sign Up";
+          submitButton.disabled = Object.values(validators()).some(Boolean);
+        }
+      });
+
+      submitButton.disabled = Object.values(validators()).some(Boolean);
+    </script>
+  </body>
+</html>
